@@ -38,7 +38,7 @@ jobs:
 
       - name: Build
         if: steps.version.outputs.exists == 'false'
-        run: zsh build.sh --zip
+        run: zsh build.sh --dmg
 
       - name: Create release
         if: steps.version.outputs.exists == 'false'
@@ -46,7 +46,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          gh release create "v$VERSION" dist/MacSwitch.zip \
+          gh release create "v$VERSION" dist/MacSwitch.dmg \
             --target "$GITHUB_SHA" \
             --title "MacSwitch v$VERSION" \
             --notes-file notes.md

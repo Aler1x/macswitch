@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon.png" width="128" alt="MacSwitch icon">
+</p>
+
 # MacSwitch
 
 Press **fn (🌐) + number** to switch the keyboard layout on macOS.
@@ -9,10 +13,15 @@ Press **fn (🌐) + number** to switch the keyboard layout on macOS.
 
 Requires macOS 13 or later (Apple Silicon and Intel).
 
+<p align="center">
+  <img src="images/light-view.png" width="320" alt="MacSwitch menu with the fn + number key map">
+  <img src="images/dark-view.png" width="320" alt="MacSwitch menu with the fn + number key map">
+</p>
+
 ## Install
 
-1. Download `MacSwitch.zip` from the [Releases](../../releases) page and unzip it.
-2. Move `MacSwitch.app` to `/Applications`.
+1. Download `MacSwitch.dmg` from the [Releases](../../releases) page and open it.
+2. Drag `MacSwitch.app` to the `Applications` folder.
 3. Right-click the app and choose **Open**. Confirm the warning. The app is not notarized, so macOS asks once.
    If macOS still refuses, run `xattr -dr com.apple.quarantine /Applications/MacSwitch.app`.
 4. Allow **Accessibility** access when macOS asks (System Settings → Privacy & Security → Accessibility).
@@ -34,7 +43,7 @@ Needs Xcode command line tools.
 ```bash
 zsh build.sh            # build/MacSwitch.app (universal)
 zsh build.sh --install  # also copy to ~/Applications and start it
-zsh build.sh --zip      # also create dist/MacSwitch.zip for a release
+zsh build.sh --dmg      # also create dist/MacSwitch.dmg for a release
 ```
 
 ## Release
@@ -45,7 +54,7 @@ A push to `main` creates a GitHub release when the version is new.
 2. Add a `## [x.y.z] - date` section to `CHANGELOG.md`. The release notes use this section.
 3. Push to `main`.
 
-The workflow builds the app and publishes tag `vx.y.z` with `MacSwitch.zip`. If the tag exists, it does nothing. If the changelog section is missing, it fails.
+The workflow builds the app and publishes tag `vx.y.z` with `MacSwitch.dmg`. If the tag exists, it does nothing. If the changelog section is missing, it fails.
 
 ## How it works
 

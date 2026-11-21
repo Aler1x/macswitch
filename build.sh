@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Builds a universal build/MacSwitch.app.
 #   --install  also copies it to ~/Applications and starts it
-#   --zip      also creates dist/MacSwitch.zip for sharing
+#   --dmg      also creates dist/MacSwitch.dmg for sharing
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -31,10 +31,14 @@ iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
 codesign --force --sign - "$APP"
 echo "Built $PWD/$APP"
 
-if [[ " $* " == *" --zip "* ]]; then
-    mkdir -p dist
-    ditto -c -k --keepParent "$APP" dist/MacSwitch.zip
-    echo "Created $PWD/dist/MacSwitch.zip"
+if [[ " $* " == *" --dmg "* ]]; then
+    STAGE=$TMP/dmg
+    mkdir -p "$STAGE" dist
+    cp -R "$APP" "$STAGE/"
+    ln -s /Applications "$STAGE/Applications"
+    rm -f dist/MacSwitch.dmg
+    hdiutil create -volname MacSwitch -srcfolder "$STAGE" -format UDZO dist/MacSwitch.dmg >/dev/null
+    echo "Created $PWD/dist/MacSwitch.dmg"
 fi
 
 if [[ " $* " == *" --install "* ]]; then
