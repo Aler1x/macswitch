@@ -4,6 +4,13 @@ All notable changes to MacSwitch are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-11-29
+
+### Changed
+
+- New app icon: an fn keycap on an orange tile.
+- The README shows the light and dark menu.
+
 ## [1.0.1] - 2026-11-29
 
 ### Changed
