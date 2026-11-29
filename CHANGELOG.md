@@ -4,6 +4,13 @@ All notable changes to MacSwitch are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-11-29
+
+### Changed
+
+- The release file is now `MacSwitch.dmg` with an Applications shortcut. It was a zip.
+- The README shows the app icon and a screenshot of the menu.
+
 ## [1.0.0] - 2026-11-21
 
 ### Added
