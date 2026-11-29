@@ -14,8 +14,8 @@ Press **fn (🌐) + number** to switch the keyboard layout on macOS.
 Requires macOS 13 or later (Apple Silicon and Intel).
 
 <p align="center">
-  <img src="images/light-view.png" width="320" alt="MacSwitch menu with the fn + number key map">
-  <img src="images/dark-view.png" width="320" alt="MacSwitch menu with the fn + number key map">
+  <img src="assets/light-view.png" width="320" alt="MacSwitch menu with the fn + number key map">
+  <img src="assets/dark-view.png" width="320" alt="MacSwitch menu with the fn + number key map">
 </p>
 
 ## Install
